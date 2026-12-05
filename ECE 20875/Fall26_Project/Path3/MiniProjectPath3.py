@@ -20,10 +20,8 @@ labels = digits.target
 X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.6, shuffle=False)
 
 def dataset_searcher(number_list,images,labels):
-  #insert code that when given a list of integers, will find the labels and images
-  #and put them all in numpy arrary (at the same time, as training and testing data)
-  pass
-  #return images_nparray, labels_nparray
+  mask = np.isin(labels, number_list)
+  return images[mask], labels[mask]
 
 def print_numbers(images,labels):
   #insert code that when given images and labels (of numpy arrays)
@@ -38,7 +36,7 @@ def print_numbers(images,labels):
 
 class_numbers = [2,0,8,7,5]
 #Part 1
-class_number_images , class_number_labels = dataset_searcher(class_numbers)
+class_number_images , class_number_labels = dataset_searcher(class_numbers, images, labels)
 #Part 2
 print_numbers(class_number_images , class_number_labels )
 
@@ -69,7 +67,7 @@ print("The overall results of the Gaussian model is " + str(Model1_Overall_Accur
 
 #Part 5
 allnumbers = [0,1,2,3,4,5,6,7,8,9]
-allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers)
+allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers, images, labels)
 
 
 #Part 6
