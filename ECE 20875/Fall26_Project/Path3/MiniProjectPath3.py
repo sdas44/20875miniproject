@@ -109,7 +109,20 @@ X_train_poison = X_train + poison
 
 #Part 9-11
 #Determine the performance of the 3 models but with the poisoned training data X_train_poison and y_train instead of X_train and y_train
+model_1_poison = GaussianNB()
+model_1_poison.fit(X_train_poison_reshaped, y_train)
+model1_poison_results = model_1_poison.predict(X_test_reshaped)
+print("The poisoned accuracy of the Gaussian model is " + str(OverallAccuracy(model1_poison_results, y_test)))
 
+model_2_poison = KNeighborsClassifier(n_neighbors=10)
+model_2_poison.fit(X_train_poison_reshaped, y_train)
+model2_poison_results = model_2_poison.predict(X_test_reshaped)
+print("The poisoned accuracy of the KNN model is " + str(OverallAccuracy(model2_poison_results, y_test)))
+
+model_3_poison = MLPClassifier(random_state=0)
+model_3_poison.fit(X_train_poison_reshaped, y_train)
+model3_poison_results = model_3_poison.predict(X_test_reshaped)
+print("The poisoned accuracy of the MLP model is " + str(OverallAccuracy(model3_poison_results, y_test)))
 
 #Part 12-13
 #Denoise the poisoned training data, X_train_poison. 
