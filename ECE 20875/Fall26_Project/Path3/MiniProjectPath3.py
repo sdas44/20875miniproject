@@ -73,6 +73,7 @@ print_numbers(allnumbers_images, allnumbers_results)
 
 #Part 6
 #Repeat for K Nearest Neighbors
+X_test_reshaped = X_test.reshape(X_test.shape[0], -1)
 mod1examples = [np.where(allnumbers_labels == digit)[0][0] for digit in range(10)]
 mod1eximages = allnumbers_images[mod1examples]
 mod1exfeatures = mod1eximages.reshape(len(mod1eximages), -1)
