@@ -84,6 +84,17 @@ print("KNN accuracy:", OverallAccuracy(model2_results, y_test))
 
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0)
+model_3.fit(X_train_reshaped, y_train)
+model3_results = model_3.predict(X_test.reshape(X_test.shape[0],
+-1))
+Model3_Overall_Accuracy = OverallAccuracy(model3_results, y_test)
+print("The overall results of the MLP model is " + str(Model3_Ove
+rall_Accuracy))
+allnumbers_images, allnumbers_labels = dataset_searcher(allnumber
+s, images, labels)
+model3_allnumbers_results = model_3.predict(allnumbers_images.res
+hape(allnumbers_images.shape[0], -1))
+print_numbers(allnumbers_images, model3_allnumbers_results)
 
 
 #Part 8
