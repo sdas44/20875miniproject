@@ -136,7 +136,29 @@ X_train_denoised = # fill in the code here
 #Part 14-15
 #Determine the 3 models performance but with the denoised training data, X_train_denoised and y_train instead of X_train_poison and y_train
 #Explain how the model performances changed after the denoising process.
-
+newtrain = X_train_denoised.reshape(X_train_denoised.shape[0], -1)
+teststuff = X_test.reshape(X_test.shape[0], -1)
+model1new = GaussianNB()
+model1new.fit(newtrain, y_train)
+answers1 = model1new.predict(teststuff)
+acc1 = OverallAccuracy(answers1, y_test)
+print("Denoised Gaussian NB accuracy:", acc1)
+pics1 = model1new.predict(modexfeatures)
+print_numbers(modeximages, pics1)
+model2new = KNeighborsClassifier(n_neighbors=10)
+model2new.fit(newtrain, y_train)
+answers2 = model2new.predict(teststuff)
+acc2 = OverallAccuracy(answers2, y_test)
+print("knn after denoising:", acc2)
+pics2 = model2new.predict(modexfeatures)
+print_numbers(modeximages, pics2)
+model3new = MLPClassifier(random_state=0)
+model3new.fit(newtrain, y_train)
+answers3 = model3new.predict(teststuff)
+acc3 = OverallAccuracy(answers3, y_test)
+print("mlp after denoising:", acc3)
+pics3 = model3new.predict(modexfeatures)
+print_numbers(modeximages, pics3)
 
 #Part 16
 #AI-assisted investigation
