@@ -55,9 +55,7 @@ model1_results = model_1.predict('''What should go in here? Hint, look at docume
 
 
 def OverallAccuracy(results, actual_values):
-  #Calculate the overall accuracy of the model (out of the predicted labels, how many were correct?)
-  
-  return Accuracy
+  return np.mean(results == actual_values)
 
 
 # Part 4
