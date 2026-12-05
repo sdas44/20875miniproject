@@ -74,14 +74,15 @@ print_numbers(allnumbers_images, allnumbers_results)
 #Part 6
 #Repeat for K Nearest Neighbors
 X_test_reshaped = X_test.reshape(X_test.shape[0], -1)
-mod1examples = [np.where(allnumbers_labels == digit)[0][0] for digit in range(10)]
-mod1eximages = allnumbers_images[mod1examples]
-mod1exfeatures = mod1eximages.reshape(len(mod1eximages), -1)
+modexamples = [np.where(allnumbers_labels == digit)[0][0] for digit in range(10)]
+modeximages = allnumbers_images[modexamples]
+modexfeatures = modeximages.reshape(len(modeximages), -1)
 model_2 = KNeighborsClassifier(n_neighbors=10)
 model_2.fit(X_train_reshaped, y_train)
 model2_results = model_2.predict(X_test_reshaped)
 print("KNN accuracy:", OverallAccuracy(model2_results, y_test))
-
+mod2examples = model_2.predict(modexfeatures)
+print_numbers(modeximages, mod2examples)
 
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0)
@@ -93,8 +94,7 @@ print("The overall results of the MLP model is " + str(Model3_Ove
 rall_Accuracy))
 allnumbers_images, allnumbers_labels = dataset_searcher(allnumber
 s, images, labels)
-model3_allnumbers_results = model_3.predict(allnumbers_images.res
-hape(allnumbers_images.shape[0], -1))
+model3_allnumbers_results = model_3.predict(allnumbers_images.reshape(allnumbers_images.shape[0], -1))
 print_numbers(allnumbers_images, model3_allnumbers_results)
 
 
