@@ -73,7 +73,13 @@ print_numbers(allnumbers_images, allnumbers_results)
 
 #Part 6
 #Repeat for K Nearest Neighbors
+mod1examples = [np.where(allnumbers_labels == digit)[0][0] for digit in range(10)]
+mod1eximages = allnumbers_images[mod1examples]
+mod1exfeatures = mod1eximages.reshape(len(mod1eximages), -1)
 model_2 = KNeighborsClassifier(n_neighbors=10)
+model_2.fit(X_train_reshaped, y_train)
+model2_results = model_2.predict(X_test_reshaped)
+print("KNN accuracy:", OverallAccuracy(model2_results, y_test))
 
 
 #Repeat for the MLP Classifier
