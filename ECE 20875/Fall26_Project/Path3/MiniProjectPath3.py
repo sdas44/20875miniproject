@@ -9,6 +9,7 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 import matplotlib.pyplot as plt
+from sklearn.decomposition import KernelPCA
 
 
 rng = np.random.RandomState(1)
@@ -130,7 +131,12 @@ print("The poisoned accuracy of the MLP model is " + str(OverallAccuracy(model3_
 #When fitting the KernelPCA method, the input image of size 8x8 should be reshaped into 1 dimension
 #So instead of using the X_train_poison data of shape 718 (718 images) by 8 by 8, the new shape would be 718 by 64
 
-X_train_denoised = # fill in the code here
+poison_flat = X_train_poison.reshape(X_train_poison.shape[0], -1)
+kpca = KernelPCA(n_components=64, kernel="rbf", gamma=1e-4, alpha=5e-3, fit_inverse_transform=True, random_state=0)
+#project onto the strongest components, then map back to 64 pixels
+denoised_flat = kpca.inverse_transform(kpca.fit_transform(poison_flat))
+#reshape back to 8x8 images
+X_train_denoised = denoised_flat.reshape(X_train_poison.shape)
 
 
 #Part 14-15
