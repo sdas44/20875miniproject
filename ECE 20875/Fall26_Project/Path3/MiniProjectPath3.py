@@ -41,8 +41,7 @@ class_numbers = [2,0,8,7,5]
 class_number_images , class_number_labels = dataset_searcher(class_numbers, images, labels)
 #Part 2
 class_examples = [np.where(class_number_labels == digit)[0][0] for digit in class_numbers]
-print_numbers(class_number_images[class_examples], class_number_labels[class_examples],
-              "Example digits: actual labels", "digit_examples.png")
+print_numbers(class_number_images[class_examples], class_number_labels[class_examples], "Example digits: actual labels", "digit_examples.png")
 
 
 model_1 = GaussianNB()
@@ -76,8 +75,7 @@ modexamples = [np.where(allnumbers_labels == digit)[0][0] for digit in allnumber
 modeximages = allnumbers_images[modexamples]
 modexfeatures = modeximages.reshape(len(modeximages), -1)
 allnumbers_results = model_1.predict(modexfeatures)
-print_numbers(modeximages, allnumbers_results,
-              "Gaussian NB, clean training: predicted labels", "clean_gaussian.png")
+print_numbers(modeximages, allnumbers_results, "Gaussian NB, clean training: predicted labels", "clean_gaussian.png")
 
 
 #Part 6
@@ -87,8 +85,7 @@ model_2.fit(X_train_reshaped, y_train)
 model2_results = model_2.predict(X_test_reshaped)
 print("KNN accuracy:", OverallAccuracy(model2_results, y_test))
 mod2examples = model_2.predict(modexfeatures)
-print_numbers(modeximages, mod2examples,
-              "KNN, clean training: predicted labels", "clean_knn.png")
+print_numbers(modeximages, mod2examples, "KNN, clean training: predicted labels", "clean_knn.png")
 
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0, max_iter=1000)
@@ -97,8 +94,7 @@ model3_results = model_3.predict(X_test_reshaped)
 Model3_Overall_Accuracy = OverallAccuracy(model3_results, y_test)
 print("The overall results of the MLP model is " + str(Model3_Overall_Accuracy))
 model3_allnumbers_results = model_3.predict(modexfeatures)
-print_numbers(modeximages, model3_allnumbers_results,
-              "MLP, clean training: predicted labels", "clean_mlp.png")
+print_numbers(modeximages, model3_allnumbers_results, "MLP, clean training: predicted labels", "clean_mlp.png")
 
 
 #Part 8
@@ -118,24 +114,21 @@ model_1_poison.fit(X_train_poison_reshaped, y_train)
 model1_poison_results = model_1_poison.predict(X_test_reshaped)
 print("The poisoned accuracy of the Gaussian model is " + str(OverallAccuracy(model1_poison_results, y_test)))
 poisonpics1 = model_1_poison.predict(modexfeatures)
-print_numbers(modeximages, poisonpics1,
-              "Gaussian NB, poisoned training: predicted labels", "poisoned_gaussian.png")
+print_numbers(modeximages, poisonpics1, "Gaussian NB, poisoned training: predicted labels", "poisoned_gaussian.png")
 
 model_2_poison = KNeighborsClassifier(n_neighbors=10)
 model_2_poison.fit(X_train_poison_reshaped, y_train)
 model2_poison_results = model_2_poison.predict(X_test_reshaped)
 print("The poisoned accuracy of the KNN model is " + str(OverallAccuracy(model2_poison_results, y_test)))
 poisonpics2 = model_2_poison.predict(modexfeatures)
-print_numbers(modeximages, poisonpics2,
-              "KNN, poisoned training: predicted labels", "poisoned_knn.png")
+print_numbers(modeximages, poisonpics2, "KNN, poisoned training: predicted labels", "poisoned_knn.png")
 
 model_3_poison = MLPClassifier(random_state=0, max_iter=1000)
 model_3_poison.fit(X_train_poison_reshaped, y_train)
 model3_poison_results = model_3_poison.predict(X_test_reshaped)
 print("The poisoned accuracy of the MLP model is " + str(OverallAccuracy(model3_poison_results, y_test)))
 poisonpics3 = model_3_poison.predict(modexfeatures)
-print_numbers(modeximages, poisonpics3,
-              "MLP, poisoned training: predicted labels", "poisoned_mlp.png")
+print_numbers(modeximages, poisonpics3, "MLP, poisoned training: predicted labels", "poisoned_mlp.png")
 
 #Part 12-13
 #Denoise the poisoned training data, X_train_poison. 
@@ -162,24 +155,21 @@ answers1 = model1new.predict(teststuff)
 acc1 = OverallAccuracy(answers1, y_test)
 print("Denoised Gaussian NB accuracy:", acc1)
 pics1 = model1new.predict(modexfeatures)
-print_numbers(modeximages, pics1,
-              "Gaussian NB, denoised training: predicted labels", "denoised_gaussian.png")
+print_numbers(modeximages, pics1, "Gaussian NB, denoised training: predicted labels", "denoised_gaussian.png")
 model2new = KNeighborsClassifier(n_neighbors=10)
 model2new.fit(newtrain, y_train)
 answers2 = model2new.predict(teststuff)
 acc2 = OverallAccuracy(answers2, y_test)
 print("knn after denoising:", acc2)
 pics2 = model2new.predict(modexfeatures)
-print_numbers(modeximages, pics2,
-              "KNN, denoised training: predicted labels", "denoised_knn.png")
+print_numbers(modeximages, pics2, "KNN, denoised training: predicted labels", "denoised_knn.png")
 model3new = MLPClassifier(random_state=0, max_iter=1000)
 model3new.fit(newtrain, y_train)
 answers3 = model3new.predict(teststuff)
 acc3 = OverallAccuracy(answers3, y_test)
 print("mlp after denoising:", acc3)
 pics3 = model3new.predict(modexfeatures)
-print_numbers(modeximages, pics3,
-              "MLP, denoised training: predicted labels", "denoised_mlp.png")
+print_numbers(modeximages, pics3, "MLP, denoised training: predicted labels", "denoised_mlp.png")
 
 #Part 16
 #AI-assisted investigation
@@ -217,8 +207,7 @@ for name, clean, bad, fixed in res:
 
     # check 1: grouping by digit should count every test image once
     assert sum(counts) == len(y_test)
-    print("Check 1 passed:", sum(counts),
-          "grouped images out of", len(y_test), "test images")
+    print("Check 1 passed:", sum(counts), "grouped images out of", len(y_test), "test images")
 
     # check 2: weighted digit accuracies should match overall accuracy
     for scores, predictions, condition in [
@@ -230,8 +219,7 @@ for name, clean, bad, fixed in res:
         overall = metrics.accuracy_score(y_test, predictions)
 
         assert np.isclose(combined, overall)
-        print("Check 2 passed for", condition,
-              "- weighted:", combined, "overall:", overall)
+        print("Check 2 passed for", condition, "- weighted:", combined, "overall:", overall)
 
     # find which digit had the biggest accuracy drop
     drops = np.array(cleanacc) - np.array(badacc)
